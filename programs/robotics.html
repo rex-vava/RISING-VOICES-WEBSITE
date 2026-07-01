@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Program | Rising Voices Rwanda</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body data-program="robotics">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="../index.html" class="brand">
+          <span class="brand-badge">RV</span>
+          <span>Rising Voices Rwanda</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html#programs">All Programs</a>
+          <a href="../index.html#events">Events</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="container">
+        <h1 class="section-title" id="program-title"></h1>
+        <p class="section-intro" id="program-summary"></p>
+
+        <div class="about-grid">
+          <article class="card about-panel">
+            <img id="program-image" src="" alt="" />
+          </article>
+          <article class="card about-panel">
+            <h3>Key Learning Outcomes</h3>
+            <ul class="team-list" id="program-outcomes"></ul>
+            <h3 style="margin-top: 16px">Participant Testimonial</h3>
+            <p id="program-testimonial"></p>
+          </article>
+        </div>
+
+        <div class="forms-grid" style="margin-top: 16px">
+          <article class="card form-card">
+            <h3>Program Registration</h3>
+            <form id="program-registration-form">
+              <input class="field" name="program" value="Robotics" readonly />
+              <input class="field" name="name" placeholder="Student/Parent Name" required />
+              <input class="field" name="email" type="email" placeholder="Email Address" required />
+              <input class="field" name="school" placeholder="School Name" />
+              <textarea name="message" placeholder="Any notes or questions"></textarea>
+              <button class="btn btn-primary" type="submit">Submit Registration Interest</button>
+              <p class="status">Thank you. Your registration interest has been submitted.</p>
+            </form>
+          </article>
+          <article class="card form-card">
+            <h3>Program Vision</h3>
+            <p id="program-vision"></p>
+            <a class="btn btn-outline" href="../index.html#partner-with-us">Partner on this program</a>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <script src="../scripts/data.js"></script>
+    <script src="../scripts/api.js"></script>
+    <script src="../scripts/program-page.js"></script>
+  </body>
+</html>
