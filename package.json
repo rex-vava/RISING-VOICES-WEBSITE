@@ -1,0 +1,21 @@
+{
+  "name": "rising-voices-website",
+  "version": "1.0.0",
+  "description": "This repository contains a responsive, content-rich website scaffold for **Rising Voices Rwanda**, based on the provided concept note.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rex-vava/RISING-VOICES-WEBSITE.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rex-vava/RISING-VOICES-WEBSITE/issues"
+  },
+  "homepage": "https://github.com/rex-vava/RISING-VOICES-WEBSITE#readme"
+}
