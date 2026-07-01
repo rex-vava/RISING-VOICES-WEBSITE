@@ -1,6 +1,6 @@
 # Rising Voices Rwanda Website
 
-This repository contains a responsive, content-rich website scaffold for **Rising Voices Rwanda**, based on the provided concept note.
+This repository contains a responsive, content-rich website with a real backend/CMS for **Rising Voices Rwanda**.
 
 ## What is included
 
@@ -23,32 +23,53 @@ This repository contains a responsive, content-rich website scaffold for **Risin
   - Robotics
   - Artificial Intelligence
   - Non-Residential Camps
-- Simple admin panel (`admin.html`) for no-code updates of:
+- Secure admin panel (`admin.html`) for no-code updates of:
   - Impact statistics
   - Partners
   - News stories
   - Events
-  - Inquiry export
+  - Inquiry status and export
+- Backend API with:
+  - Authenticated CMS updates
+  - Server-stored content shared across devices
+  - Form submission ingestion
+  - Email, CRM webhook, and Google Sheets integration hooks
 
 ## Project structure
 
 - `index.html` - Main website
-- `admin.html` - Admin dashboard for content updates
+- `admin.html` - Authenticated CMS dashboard
 - `styles/main.css` - Shared styling
-- `scripts/data.js` - Default structured content and local storage helpers
+- `scripts/data.js` - Fallback content/defaults
+- `scripts/api.js` - Frontend API client
 - `scripts/main.js` - Homepage rendering and interactivity
 - `scripts/admin.js` - Admin panel logic
 - `scripts/program-page.js` - Program page rendering
 - `programs/*.html` - Dedicated program pages
+- `backend/server.js` - Express server and API routes
+- `backend/db.js` - File-backed persistence layer
+- `backend/integrations.js` - Email/CRM/Google Sheets forwarding
+- `content/site-content.json` - Seed CMS content
+- `stories/*.html` - News story pages
+- `assets/resources/*.md` - Downloadable resource content
 
 ## How to use
 
-1. Open `index.html` in your browser.
-2. Open `admin.html` to update site content without coding.
-3. Data updates are stored in browser local storage and reflected on the site.
+1. Install dependencies:
+   - `npm install`
+2. Copy env template:
+   - `copy .env.example .env`
+3. Start server:
+   - `npm run dev`
+4. Open:
+   - Website: [http://localhost:8787](http://localhost:8787)
+   - Admin: [http://localhost:8787/admin.html](http://localhost:8787/admin.html)
+5. Default admin credentials (change in `.env`):
+   - Email: `admin@risingvoicesrwanda.org`
+   - Password: `ChangeMe123!`
 
 ## Notes
 
-- Form submissions are saved in browser local storage for demo/prototype behavior.
-- For production, connect forms to a backend service and replace local storage with a database/CMS.
-- Partner logo support can be added by extending the `partners` structure in `scripts/data.js`.
+- Content is persisted on the server in `backend/data/state.json` (generated at runtime).
+- Configure SMTP/CRM/Google Sheets values in `.env` to activate integrations.
+- Change admin defaults immediately before production deployment.

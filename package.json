@@ -2,9 +2,12 @@
   "name": "rising-voices-website",
   "version": "1.0.0",
   "description": "This repository contains a responsive, content-rich website scaffold for **Rising Voices Rwanda**, based on the provided concept note.",
-  "main": "index.js",
+  "main": "backend/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "sync:instagram": "node scripts/fetch-instagram-playwright.js && node scripts/apply-instagram-gallery.js",
+    "test": "echo \"No tests configured\""
   },
   "repository": {
     "type": "git",
@@ -17,5 +20,18 @@
   "bugs": {
     "url": "https://github.com/rex-vava/RISING-VOICES-WEBSITE/issues"
   },
-  "homepage": "https://github.com/rex-vava/RISING-VOICES-WEBSITE#readme"
+  "homepage": "https://github.com/rex-vava/RISING-VOICES-WEBSITE#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "googleapis": "^173.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.3"
+  },
+  "devDependencies": {
+    "instagram-url-direct": "^2.0.7",
+    "playwright-core": "^1.61.1"
+  }
 }

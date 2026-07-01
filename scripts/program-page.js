@@ -2,25 +2,38 @@
   var data = window.RVData.getSiteData();
   var slug = document.body.getAttribute("data-program");
 
-  function programBySlug() {
-    return data.programs.find(function (item) {
-      return item.slug === slug;
-    });
+  function showStatus(form, message, isError) {
+    var status = form.querySelector(".status");
+    if (!status) {
+      return;
+    }
+    status.textContent = message;
+    status.style.color = isError ? "#b91c1c" : "";
+    status.classList.add("visible");
+    window.setTimeout(function () {
+      status.classList.remove("visible");
+      status.style.color = "";
+    }, 3200);
   }
 
-  function persistSubmission(payload) {
-    var key = "rv_site_submissions";
-    var existing = localStorage.getItem(key);
-    var parsed = [];
-    if (existing) {
-      try {
-        parsed = JSON.parse(existing);
-      } catch (error) {
-        parsed = [];
-      }
+  async function loadData() {
+    if (!window.RVApi || !window.RVApi.getContent) {
+      return;
     }
-    parsed.push(payload);
-    localStorage.setItem(key, JSON.stringify(parsed));
+    try {
+      var remote = await window.RVApi.getContent();
+      if (remote && typeof remote === "object") {
+        data = remote;
+      }
+    } catch (error) {
+      console.warn("Using local fallback for program page.", error.message);
+    }
+  }
+
+  function programBySlug() {
+    return (data.programs || []).find(function (item) {
+      return item.slug === slug;
+    });
   }
 
   function render() {
@@ -36,19 +49,30 @@
     var outcomes = document.getElementById("program-outcomes");
     var testimonial = document.getElementById("program-testimonial");
     var vision = document.getElementById("program-vision");
+    var programNameField = document.getElementById("program-name-field");
 
     heading.textContent = program.title;
     summary.textContent = program.summary;
     image.src = program.image;
     image.alt = program.title;
-    testimonial.textContent = '"' + program.testimonial + '"';
-    vision.textContent = data.organization.visionStatement;
+    if (programNameField) {
+      programNameField.value = program.title;
+    }
+    if (testimonial) {
+      testimonial.textContent = '"' + program.testimonial + '"';
+    }
+    if (vision) {
+      vision.textContent =
+        (data.organization && data.organization.visionStatement) || "";
+    }
 
-    outcomes.innerHTML = program.outcomes
-      .map(function (item) {
-        return "<li>" + item + "</li>";
-      })
-      .join("");
+    if (outcomes) {
+      outcomes.innerHTML = (program.outcomes || [])
+        .map(function (item) {
+          return "<li>" + item + "</li>";
+        })
+        .join("");
+    }
   }
 
   function wireForm() {
@@ -56,31 +80,41 @@
     if (!form) {
       return;
     }
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       var fields = {};
       var formData = new FormData(form);
       formData.forEach(function (value, key) {
         fields[key] = value;
       });
-      persistSubmission({
-        form: "Program Registration",
-        submittedAt: new Date().toISOString(),
-        fields: fields
-      });
-      var status = form.querySelector(".status");
-      if (status) {
-        status.classList.add("visible");
-      }
-      form.reset();
-      window.setTimeout(function () {
-        if (status) {
-          status.classList.remove("visible");
+
+      try {
+        await window.RVApi.submitForm(
+          "Program Registration",
+          fields,
+          window.location.pathname
+        );
+        form.reset();
+        var programNameField = document.getElementById("program-name-field");
+        if (programNameField) {
+          programNameField.value = fields.program || "";
         }
-      }, 3000);
+        showStatus(
+          form,
+          "Thank you. Your registration interest has been submitted.",
+          false
+        );
+      } catch (error) {
+        showStatus(form, "Submission failed. Please try again.", true);
+      }
     });
   }
 
-  render();
-  wireForm();
+  async function init() {
+    await loadData();
+    render();
+    wireForm();
+  }
+
+  init();
 })();

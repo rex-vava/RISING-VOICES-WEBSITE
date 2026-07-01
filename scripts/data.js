@@ -5,6 +5,7 @@
     organization: {
       name: "Rising Voices Rwanda",
       tagline: "Empowering Young Voices. Inspiring Future Leaders.",
+      brandTagline: "Building voices, Shaping futures",
       visionStatement:
         "Every young voice deserves the opportunity to be heard, every child deserves the chance to lead, and every community grows stronger when young people are empowered with the skills to shape the future."
     },
@@ -177,14 +178,18 @@
       }
     ],
     galleryItems: [
-      { category: "Trainings", type: "image", title: "Leadership training session", src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" },
-      { category: "Debate Competitions", type: "image", title: "Inter-school debate finals", src: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" },
-      { category: "Workshops", type: "image", title: "Critical thinking workshop", src: "https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?auto=format&fit=crop&w=1200&q=80" },
-      { category: "Non-Residential Camps", type: "image", title: "Holiday camp team challenge", src: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=80" },
-      { category: "School Visits", type: "image", title: "School outreach day", src: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80" },
-      { category: "Community Outreach", type: "image", title: "Community discussion forum", src: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=80" },
-      { category: "Volunteer Activities", type: "image", title: "Volunteer coaching students", src: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=80" },
-      { category: "International Exchanges", type: "video", title: "Regional partner highlights", src: "https://www.youtube.com/embed/2Vv-BfVoq4g" }
+      { category: "Trainings", type: "instagram", title: "Building student confidence to speak up", permalink: "https://www.instagram.com/p/DaQncNuMl5T/" },
+      { category: "Debate Competitions", type: "instagram", title: "Debate and public speaking in action", permalink: "https://www.instagram.com/p/DYVESkMjOPE/" },
+      { category: "Workshops", type: "instagram", title: "Critical thinking and communication workshop", permalink: "https://www.instagram.com/p/DYT7aIJDKei/" },
+      { category: "Non-Residential Camps", type: "instagram", title: "Holiday learning highlights", permalink: "https://www.instagram.com/reel/DX_gOnJCI89/" },
+      { category: "School Visits", type: "instagram", title: "School engagement and outreach", permalink: "https://www.instagram.com/p/DX7OmgFjBez/" },
+      { category: "Community Outreach", type: "instagram", title: "Community learning moments", permalink: "https://www.instagram.com/p/DXy7G-UjL32/" },
+      { category: "Volunteer Activities", type: "instagram", title: "Volunteers mentoring young learners", permalink: "https://www.instagram.com/p/DXv7-k9jGfr/" },
+      { category: "International Exchanges", type: "instagram", title: "Cross-border collaboration highlights", permalink: "https://www.instagram.com/p/DXrAL_XjKz7/" },
+      { category: "Trainings", type: "instagram", title: "Leadership and voice development", permalink: "https://www.instagram.com/p/DXo_ylzDKIt/" },
+      { category: "Debate Competitions", type: "instagram", title: "Young debaters in session", permalink: "https://www.instagram.com/p/DXksOsYDCHC/" },
+      { category: "Workshops", type: "instagram", title: "Interactive student workshop", permalink: "https://www.instagram.com/p/DXb0huSDJFB/" },
+      { category: "School Visits", type: "instagram", title: "Inspiring the next generation of leaders", permalink: "https://www.instagram.com/p/DXZT9xVjEFc/" }
     ],
     news: [
       {
@@ -244,22 +249,22 @@
       }
     ],
     contact: {
-      email: "info@risingvoicesrwanda.org",
-      phone: "+250 700 000 000",
+      email: "risingvoices8@gmail.com",
+      phone: "+250 786 201 126",
       address: "Kigali, Rwanda",
       mapsUrl: "https://maps.google.com"
     },
     social: {
-      instagram: "https://instagram.com",
+      instagram: "https://www.instagram.com/risingvoices_rwanda/",
       facebook: "https://facebook.com",
       x: "https://x.com",
-      whatsapp: "https://wa.me/250700000000"
+      whatsapp: "https://wa.me/250786201126"
     },
     socialFeed: [
       {
         platform: "Instagram",
-        title: "Highlights from debate training week",
-        url: "https://instagram.com"
+        title: "Latest photos and videos from Rising Voices Rwanda",
+        url: "https://www.instagram.com/risingvoices_rwanda/"
       },
       {
         platform: "Facebook",

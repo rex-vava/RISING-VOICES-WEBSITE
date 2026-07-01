@@ -118,7 +118,7 @@ app.get("/admin", (_req, res) => {
   res.sendFile(path.join(rootDir, "admin.html"));
 });
 
-app.get("*", (_req, res) => {
+app.get("/{*path}", (_req, res) => {
   res.sendFile(path.join(rootDir, "index.html"));
 });
 
