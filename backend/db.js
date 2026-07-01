@@ -2,9 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
 
+const isVercel = process.env.VERCEL === "1";
 const dataDir = path.join(__dirname, "data");
 const statePath = path.join(dataDir, "state.json");
 const seedContentPath = path.join(__dirname, "..", "content", "site-content.json");
+const serverlessStatePath = path.join("/tmp", "rv-state.json");
+
+let cachedAdminHash;
 
 function now() {
   return new Date().toISOString();
@@ -19,15 +23,27 @@ function readSeedContent() {
   return JSON.parse(raw);
 }
 
+function getAdminPasswordHash() {
+  if (cachedAdminHash) {
+    return cachedAdminHash;
+  }
+  if (process.env.ADMIN_PASSWORD_HASH) {
+    cachedAdminHash = process.env.ADMIN_PASSWORD_HASH;
+    return cachedAdminHash;
+  }
+  const adminPassword = process.env.ADMIN_PASSWORD || "ChangeMe123!";
+  cachedAdminHash = bcrypt.hashSync(adminPassword, 12);
+  return cachedAdminHash;
+}
+
 function createInitialState() {
   const adminEmail = process.env.ADMIN_EMAIL || "admin@risingvoicesrwanda.org";
-  const adminPassword = process.env.ADMIN_PASSWORD || "ChangeMe123!";
   return {
     admins: [
       {
         id: 1,
         email: adminEmail,
-        passwordHash: bcrypt.hashSync(adminPassword, 12),
+        passwordHash: getAdminPasswordHash(),
         createdAt: now()
       }
     ],
@@ -38,7 +54,14 @@ function createInitialState() {
   };
 }
 
+function activeStatePath() {
+  return isVercel ? serverlessStatePath : statePath;
+}
+
 function ensureStateFile() {
+  if (isVercel) {
+    return;
+  }
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
@@ -52,13 +75,28 @@ function ensureStateFile() {
 }
 
 function loadState() {
+  const activePath = activeStatePath();
+  if (fs.existsSync(activePath)) {
+    const raw = fs.readFileSync(activePath, "utf8");
+    return JSON.parse(raw);
+  }
+  if (isVercel) {
+    return createInitialState();
+  }
   ensureStateFile();
   const raw = fs.readFileSync(statePath, "utf8");
   return JSON.parse(raw);
 }
 
 function saveState(state) {
-  fs.writeFileSync(statePath, JSON.stringify(state, null, 2), "utf8");
+  const activePath = activeStatePath();
+  if (isVercel) {
+    const dir = path.dirname(activePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  }
+  fs.writeFileSync(activePath, JSON.stringify(state, null, 2), "utf8");
 }
 
 function initDb() {
@@ -110,8 +148,24 @@ function setSubmissionStatus(id, status) {
 }
 
 function findAdminByEmail(email) {
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const adminEmail = (process.env.ADMIN_EMAIL || "admin@risingvoicesrwanda.org")
+    .trim()
+    .toLowerCase();
+
+  if (isVercel || !fs.existsSync(statePath)) {
+    if (normalizedEmail !== adminEmail) {
+      return null;
+    }
+    return {
+      id: 1,
+      email: adminEmail,
+      password_hash: getAdminPasswordHash()
+    };
+  }
+
   const state = loadState();
-  const admin = state.admins.find((entry) => entry.email === email);
+  const admin = state.admins.find((entry) => entry.email === normalizedEmail);
   if (!admin) {
     return null;
   }
