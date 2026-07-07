@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Rising Voices Rwanda</title>
+    <link rel="icon" href="assets/media/rising-voices-logo.png" type="image/png" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <img
+          src="assets/media/rising-voices-logo.png"
+          alt="Rising Voices Rwanda"
+          class="brand-logo"
+          style="margin-bottom: 14px; filter: brightness(1.05)"
+        />
+        <h2>Admin Panel</h2>
+        <p>Secure CMS for cross-device website updates.</p>
+        <a href="#stats-admin">Impact Statistics</a>
+        <a href="#partner-admin">Partners</a>
+        <a href="#news-admin">News</a>
+        <a href="#events-admin">Events</a>
+        <a href="#submissions-admin">Inquiries</a>
+        <button id="logout-btn" class="btn btn-outline" type="button" style="margin-top: 10px; width: 100%">
+          Logout
+        </button>
+        <a href="index.html">Back to Website</a>
+      </aside>
+
+      <main class="admin-main">
+        <h1 class="section-title">Rising Voices Rwanda Website Administration</h1>
+        <p class="section-intro">
+          Sign in to manage website content and review form inquiries in one place.
+        </p>
+
+        <section id="auth-admin" class="card form-card">
+          <h2>Admin Login</h2>
+          <form id="login-form">
+            <input class="field" name="email" type="email" placeholder="Admin Email" required />
+            <input class="field" name="password" type="password" placeholder="Password" required />
+            <button class="btn btn-primary" type="submit">Sign In</button>
+            <p class="status" id="auth-status">Signed in successfully.</p>
+          </form>
+        </section>
+
+        <div id="admin-dashboard" style="display: none">
+        <section id="stats-admin" class="card form-card">
+          <h2>Update Impact Statistics</h2>
+          <form id="stats-form" class="admin-grid"></form>
+          <button class="btn btn-primary" id="save-stats-btn" type="button">
+            Save Statistics
+          </button>
+          <p class="status" id="stats-status">Statistics updated.</p>
+        </section>
+
+        <section id="partner-admin" class="card form-card" style="margin-top: 16px">
+          <h2>Add Partner</h2>
+          <form id="partner-form">
+            <input class="field" name="country" placeholder="Country" required />
+            <input class="field" name="name" placeholder="Organization Name" required />
+            <textarea
+              name="description"
+              placeholder="Short description of collaboration"
+              required
+            ></textarea>
+            <input class="field" name="website" placeholder="Website URL (optional)" />
+            <button class="btn btn-primary" type="submit">Add Partner</button>
+            <p class="status">Partner added successfully.</p>
+          </form>
+        </section>
+
+        <section id="news-admin" class="card form-card" style="margin-top: 16px">
+          <h2>Publish News Story</h2>
+          <form id="news-form">
+            <input class="field" name="title" placeholder="Story Title" required />
+            <input class="field" name="date" type="date" required />
+            <textarea name="excerpt" placeholder="Story excerpt" required></textarea>
+            <button class="btn btn-primary" type="submit">Publish Story</button>
+            <p class="status">Story published successfully.</p>
+          </form>
+        </section>
+
+        <section id="events-admin" class="card form-card" style="margin-top: 16px">
+          <h2>Add Event</h2>
+          <form id="events-form">
+            <input class="field" name="title" placeholder="Event Title" required />
+            <input class="field" name="date" type="date" required />
+            <input class="field" name="location" placeholder="Location" required />
+            <label>
+              <input name="registrationOpen" type="checkbox" checked />
+              Registration Open
+            </label>
+            <button class="btn btn-primary" type="submit">Add Event</button>
+            <p class="status">Event added successfully.</p>
+          </form>
+        </section>
+
+        <section id="submissions-admin" class="card form-card" style="margin-top: 16px">
+          <h2>Inquiry Management</h2>
+          <p id="submission-count">No submissions found.</p>
+          <div id="submission-list" class="team-list" style="margin-bottom: 10px"></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button id="download-submissions" class="btn btn-outline" type="button">
+              Download Inquiries JSON
+            </button>
+            <button id="reset-data" class="btn btn-secondary" type="button">
+              Reset Website Data
+            </button>
+          </div>
+        </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/admin.js"></script>
+  </body>
+</html>
