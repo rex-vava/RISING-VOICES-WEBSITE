@@ -18,8 +18,8 @@
   --radius-sm: 10px;
   --radius-xs: 6px;
   --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  --font-sans: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-display: "Playfair Display", "Georgia", serif;
+  --font-sans: "Poppins", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "Poppins", "Georgia", serif;
 }
 
 * {
@@ -946,12 +946,16 @@ form {
 .footer-links {
   display: grid;
   gap: 8px;
-  color: #bfdbfe;
   font-size: 0.9rem;
 }
 
 .footer-links a {
+  color: var(--primary);
   transition: color var(--transition);
+}
+
+.footer .footer-links a {
+  color: #bfdbfe;
 }
 
 .footer-links a:hover {
